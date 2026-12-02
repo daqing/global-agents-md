@@ -177,3 +177,6 @@
   ```
   @/Users/daqing/.global/AGENTS.md
   ```
+- **DeepSeek Harness(DSH)**:全局指令读 `$DSH_HOME/AGENTS.md`(默认 `~/.dsh/AGENTS.md`)和 `$DSH_AGENTS_HOME/AGENTS.md`(默认 `~/.agents/AGENTS.md`);项目级指令读项目根(最近的 `.git` 所在目录)到当前目录链路上的 `AGENTS.md`,当前目录无 `.git` 时项目根即当前目录。
+  - 把 `~/.dsh/AGENTS.md` 做成指向本文件的软链即可沿用同一份规则:`ln -sfn /Users/daqing/.global/AGENTS.md ~/.dsh/AGENTS.md`
+  - 注意:该路径是**断链**时 DSH 不会报错,只会静默地读不到任何全局规则;换机器或重建 profile 后要确认 `test -r ~/.dsh/AGENTS.md` 为真。
