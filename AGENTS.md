@@ -147,6 +147,12 @@
 - 每份 README.md 同时生成一份中文版,文件名为 `README.zh-CN.md`,内容与英文版一一对应。
 - 修改 README 时两份同步更新,不要只改其中一份。
 
+### CHECK.md 问题跟踪
+
+- **项目初始化时,在项目根目录创建 `CHECK.md` 和 `CHECK.done.md` 两个文件。**
+- 开发过程中发现的 **found-but-not-fixed(发现但未修复)** 问题,一律记录到 `CHECK.md`:写清问题是什么、所在位置(文件 / 函数)以及当时为什么没修。
+- `CHECK.md` 中的某个条目一旦解决,就把它**移动**到 `CHECK.done.md`(从 `CHECK.md` 中删掉,追加到 `CHECK.done.md` 末尾)。
+
 ## 工具使用规则
 
 - 能用专用工具就不用 shell:读文件、搜索、编辑优先用对应工具,而不是 `cat`/`grep`/`sed`。
