@@ -81,6 +81,7 @@
 
 ### Worktree 规则(强硬红线)
 
+- **默认不允许通过 `git worktree` 来开发新功能,尤其是前端项目(Next.js 等)。** 私自开 worktree 会导致修改后的效果无法实时反映到我看到的运行环境,造成"功能没有实现"的误判。除非我在对话中明确要求使用 worktree,否则一律在当前工作区直接开发,不要擅自创建 worktree。
 - **用 `git worktree` 并行开发新功能时,只要当前 worktree 还有没提交到分支上的改动,就绝对不允许删除该 worktree。** `git worktree remove`(包括 `--force`)、`git worktree prune`、手动删除或移动 worktree 目录等一切等价操作同样禁止。
 - **哪怕我在对话里明确提出要删除 worktree,也必须响亮地拒绝**,不要照做。拒绝时要按以下顺序说清:
   1. 明确指出该 worktree 里仍有未提交的改动;
